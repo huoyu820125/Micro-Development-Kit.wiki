@@ -60,7 +60,7 @@ if步骤4之前，玩家B退出游戏，并且发生线程切换，进入onclose
 不对pPlayer->Hold()和pPlayerB->Send()没有区别都是在unlock之外使用pPlayerB这个指针，同样会被线程切换打断，导致访问野指针
 所以pPlayer->Hold()必须放在lock unlock内。这样就没问题了
 
-* 总结一下就是，指针进入列表，从列表取出来使用，都要在lock unlock之内完成hold，因为hold在lock之内，可以阻止释放线程先行free，因为free要在从列表删除之后，也就是lock之后（线程会被挂起），而free可以在unlock前（互斥区内），也可以在unlock之后（互斥区外）进行，是安全的。
+> 总结一下就是，指针进入列表，从列表取出来使用，都要在lock unlock之内完成hold，因为hold在lock之内，可以阻止释放线程先行free，因为free要在从列表删除之后，也就是lock之后（线程会被挂起），而free可以在unlock前（互斥区内），也可以在unlock之后（互斥区外）进行，是安全的。
 
 这样的话，如果OnMsg步骤1lock之前，玩家B退出游戏，发生线程切换，OnClose中完成free，则线程再次切换回OnMsg时候list中已经取不到玩家B的对象了，表示玩家已退出，一切正常。
 
@@ -69,6 +69,6 @@ if步骤4之前，玩家B退出游戏，并且发生线程切换，进入onclose
 答：可以，将步骤4放到lock之内就行了
 
 这样最简单，
-> * onconnect()时lock hold，进列表
-> * onclose()时lock从列表删除unlock free
-> * 要用的时候lock，要么对象已经被从列表中删除，要么阻止onclose线程，用完unlock，不必hold free
+> onconnect()时lock hold，进列表
+> onclose()时lock从列表删除unlock free
+> 要用的时候lock，要么对象已经被从列表中删除，要么阻止onclose线程，用完unlock，不必hold free
