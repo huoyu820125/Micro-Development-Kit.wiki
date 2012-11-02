@@ -1,4 +1,4 @@
-感谢关注Micro-Development-Kit,以下简称mdk
+感谢关注Micro-Development-Kit,当前版本1.10，以下简称mdk
 
 我喜欢简单的东西，喜欢轻量，轻量，再轻量，于是开发了这个微量级的开发工具包
 
