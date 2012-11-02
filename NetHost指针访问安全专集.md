@@ -69,6 +69,6 @@ if步骤4之前，玩家B退出游戏，并且发生线程切换，进入onclose
 答：可以，将步骤4放到lock之内就行了
 
 这样最简单，
-> onconnect()时lock hold，进列表
-> onclose()时lock从列表删除unlock free
-> 要用的时候lock，要么对象已经被从列表中删除，要么阻止onclose线程，用完unlock，不必hold free
+> * onconnect()时lock hold，进列表
+> * onclose()时lock从列表删除unlock free
+> * 要用的时候lock，要么对象已经被从列表中删除，要么阻止onclose线程，用完unlock，不必hold free
